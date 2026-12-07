@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SDIHS</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+header, footer {
+    background-color: #236e6e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav.topbar {
+    background-color: grey;
+}
+
+.topbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.topbar li {
+    padding: 15px;
+}
+
+.topbar a {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.topbar li:hover,
+.topbar li.active {
+    background-color: #236e6e;
+}
+
+/* SIDEBAR */
+
+.container {
+    display: flex;
+    min-height: 300px;
+}
+
+nav.sidebar {
+    width: 220px;
+    background: grey;
+    padding: 20px;
+}
+
+.sidebar ul {
+    display: block;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    margin-bottom: 12px;
+}
+
+.sidebar a {
+    color: #003366;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sidebar a:hover {
+    color: white;
+}
+
+#content {
+    flex: 1;
+    padding: 20px;
+    background-color: white;
+}
+
+footer {
+    margin-top: 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SDIHS</h1>
+    <h2>Santo Domingo Integrated High School</h2>
+    <p>Brgy. Santo Domingo, Santa Rosa City, Laguna</p>
+</header>
+
+<!-- TOP NAVIGATION BAR -->
+
+<nav class="topbar">
+<ul>
+    <li class="active"><a onclick="showPage('home', this)">Home</a></li>
+    <li><a onclick="showPage('guide', this)">Guide</a></li>
+    <li><a onclick="showPage('contentPage', this)">Content</a></li>
+    <li><a onclick="showPage('information', this)">Information</a></li>
+    <li><a onclick="showPage('activities', this)">Activities</a></li>
+    <li><a onclick="showPage('assessments', this)">Assessments</a></li>
+    <li><a onclick="showPage('enrichment', this)">Enrichment Activities</a></li>
+    <li><a onclick="showPage('about', this)">About Us</a></li>
+</ul>
+</nav>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <nav class="sidebar">
+        <ul>
+            <li><a onclick="loadContent('info1')">Performance Standard</a></li>
+            <li><a onclick="loadContent('info2')">Content Standard</a></li>
+            <li><a onclick="loadContent('info3')">Learning Competencies</a></li>
+            <li><a onclick="loadContent('info4')">References</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <div id="content">
+        <h2>TECHNOLOGY AND LIVELIHOOD EDUCATION</h2>
+        <h3>ICT Grade 9 and 10</h3>
+        <h1>Visual Arts</h1>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; Batang Santo Likas na mabait, matalino, at aktibo - 10-Halcon</p>
+</footer>
+
+<script>
+
+// TOP BAR CONTENT
+
+function showPage(page, button) {
+
+    var pages = {
+
+        home: `
+             <h2>TECHNOLOGY AND LIVELIHOOD EDUCATION ICT</h2> <h3>Grade 9 and 10</h3><h1>Visual Arts</h1>
+        `,
+
+        guide: `
+<h2>Guide: In-Between Drawings</h2>
+<h3>Welcome Grade 9 or 10 Learners!</h3>
+<p>This e-SIM is designed for you who struggle and encounter difficulty in making a in-between drawings.</p><br><h3>Directions:</h3><p>1.Read each card carefully.<br>2.Study the information and related terms provided.<br>3.Complete all activities.<br>4.Answer the assessment honestly.<br>5.Ask your teacher for assistance when needed.<br></p>
+        `,
+
+        contentPage: `
+<h2>Content: In Between-Drawings</h2>
+<ul><li>Storyboard</li>
+<li>Pegging</li>
+<li>Un-pegging</li>
+<li>Design Standards</li></ul>
+        `,
+
+        information: `
+<h2>Information: In-Between Drawings</h2>
+<h3>Definition of In-Between Drawings</h3>
+<p>In-between drawings (In-Betweening / Tweening) are the intermediate sketches drawn between two keyframes (main poses). These drawings fill the gaps so that the movement of a character or object looks smooth and continuous, instead of jumpy.</p><br><h3>Related Terms:</h3><ul><li>Storyboard</li>
+<p>It is your animation's plan. It is a sequence of rough sketches that shows every scene, pose, and action before you start drawing your keyframes and in-betweens.</p>
+<li>Pegging</li>
+<p>This is the process of placing your animation drawing sheets onto a peg bar. The peg bar holds all your papers aligned, so your character stays in the same position in every frame you draw.</p>
+<li>Un-pegging</li>
+<p>This is removing your finished animation sheets from the peg bar once you are done drawing.</p>
+<li>Design Standards</li>
+<p>These are rules you follow to keep your character's size, shape, and style consistent in every keyframe and in-between drawing you make.</p><br><h3>Learning Goal:</h3><p>You will be able to create simple in-between drawings, for example, to animate the movement of a human face, following correct drawing and animation principles.</p>
+        `,
+
+        activities:  `
+<h2>Activities: In-Between Drawings</h2>
+<h3>ACTIVITY 1: ABCD - Choose the correct answer</h3>
+
+            <form id="quizForm">
+
+            <div class="question">
+            <p>1. What is the main purpose of In-Between Drawings?</p>
+            <input type="radio" name="q1" value="A"> A. To make the paper thicker<br>
+            <input type="radio" name="q1" value="B"> B. To make the movement smooth between two key drawings<br>
+            <input type="radio" name="q1" value="C"> C. To color the drawing<br>
+            <input type="radio" name="q1" value="D"> D. To make the storyboard
+            </div>
+
+            <div class="question">
+            <p>2. What is a Storyboard?</p>
+            <input type="radio" name="q2" value="A"> A. A board for displaying finished art<br>
+            <input type="radio" name="q2" value="B"> B. A sequence of drawings that plans the scenes, actions, and dialogue of an animation<br>
+            <input type="radio" name="q2" value="C"> C. A type of paper for drawing<br>
+            <input type="radio" name="q2" value="D"> D. A tool for coloring
+            </div>
+
+            <div class="question">
+            <p>3. What is Pegging?</p>
+            <input type="radio" name="q3" value="A"> A. Coloring the drawing<br>
+            <input type="radio" name="q3" value="B"> B. Using pegs to keep papers in the exact same position<br>
+            <input type="radio" name="q3" value="C"> C. Erasing mistakes<br>
+            <input type="radio" name="q3" value="D"> D. Making the face bigger
+            </div>
+
+            <div class="question">
+            <p>4. What happens if your drawing is OFF-PEG?</p>
+            <input type="radio" name="q4" value="A"> A. The animation will be smooth<br>
+            <input type="radio" name="q4" value="B"> B. The character will shake or jump in the wrong place<br>
+            <input type="radio" name="q4" value="C"> C. The colors will be brighter<br>
+            <input type="radio" name="q4" value="D"> D. Nothing happens
+            </div>
+
+            <div class="question">
+            <p>5. Which drawing shows the most important poses in animation?</p>
+            <input type="radio" name="q5" value="A"> A. In-Between Drawing<br>
+            <input type="radio" name="q5" value="B"> B. Cleaned-up Drawing<br>
+            <input type="radio" name="q5" value="C"> C. Key Drawing<br>
+            <input type="radio" name="q5" value="D"> D. Storyboard Drawing
+            </div>
+
+            <div class="question">
+            <p>6. In drawing a human face, where are the eyes usually located?</p>
+            <input type="radio" name="q6" value="A"> A. At the very top of the head<br>
+            <input type="radio" name="q6" value="B"> B. In the middle of the head<br>
+            <input type="radio" name="q6" value="C"> C. Below the mouth<br>
+            <input type="radio" name="q6" value="D"> D. On the chin
+            </div>
+
+            <div class="question">
+            <p>7. What is a Cleaned-up Drawing?</p>
+            <input type="radio" name="q7" value="A"> A. A rough sketch<br>
+            <input type="radio" name="q7" value="B"> B. The final neat and clear version of a rough drawing<br>
+            <input type="radio" name="q7" value="C"> C. A drawing with no lines<br>
+            <input type="radio" name="q7" value="D"> D. A storyboard
+            </div>
+
+            <div class="question">
+            <p>8. Which principle is MOST important when making in-between drawings for a human face?</p>
+            <input type="radio" name="q8" value="A"> A. The face must stay in proportion and expression must change gradually<br>
+            <input type="radio" name="q8" value="B"> B. The face must change completely in one drawing<br>
+            <input type="radio" name="q8" value="C"> C. The face must be different colors each time<br>
+            <input type="radio" name="q8" value="D"> D. The face must be drawn without eyes
+            </div>
+
+            <div class="question">
+            <p>9. Why do animators use a storyboard before animating?</p>
+            <input type="radio" name="q9" value="A"> A. To waste time<br>
+            <input type="radio" name="q9" value="B"> B. To plan the story, sequence, and actions before drawing<br>
+            <input type="radio" name="q9" value="C"> C. To avoid drawing<br>
+            <input type="radio" name="q9" value="D"> D. To make the paper clean
+            </div>
+
+            <div class="question">
+            <p>10. If a character is blinking, which drawing is the in-between?</p>
+            <input type="radio" name="q10" value="A"> A. Eyes fully open<br>
+            <input type="radio" name="q10" value="B"> B. Eyes fully closed<br>
+            <input type="radio" name="q10" value="C"> C. Eyes half-closed in the middle of the blink<br>
+            <input type="radio" name="q10" value="D"> D. Eyes not drawn
+            </div>
+
+            <h3 id="scoreResult"></h3>
+            <div id="feedback"></div>
+
+            <button type="button" onclick="submitQuiz()">SUBMIT</button>
+
+            </form>
+        `,
+
+        assessments: `
+            <h2>Assessments: In-Between Drawings</h2><h3>"A Face in Motion" Task: Create a short animation showing a human face changing expression, such as neutral to happy, surprised, or sad.</h3><br><h3>Instructions:</h3><p>1.Draw a storyboard with at least three key moments: the starting expression, the changing expression, and the final expression.</p><br></p>2.Make thumbnails to plan the main shapes and positions.</p><br><p>3.Draw at least four in-between frames that connect the key drawings.</p><br><p>4.Keep the face's main features consistent while changing their positions gradually.</p><br><p>5.Add clean-up details, such as clear outlines, shadows, or simple background details.</p><br><p>6.Present the frames in order as a flipbook, digital slide sequence, or simple animation.</p><br><h3>Submit Storyboard Thumbnails, key drawings In-between drawings. Finished sequence.</h3><br>
+        `,
+
+        enrichment: `
+<h2>Enrichment Activities: In-Between Drawings</h2><h3>ENRICHMENT ACTIVITY: Draw Your Own In-Between Frames for a Blinking Human Face</h3><br><h3>Objective:</h3><p>Learners will independently create simple in-between drawings that show smooth movement between two key poses of a human face, following animation design standards.</p><br><h3>Materials:</h3><li>Bond paper</li><li>Pencil</li><li>Eraser</li><li>Marker (for clean-up drawing)</li><br><h3>Step-by-Step Instructions:</h3><h3>1.Draw your two Key Drawings</h3><p>- Key Drawing 1: Human face with eyes fully open.</p><p>- Key Drawing 2: Human face with eyes fully closed.</p><br><h3>2.Create your In-Between Drawing</h3><p>- Draw the face in the middle stage: eyes half-closed. Keep the head size, face position, and facial proportions exactly the same as your two key drawings.</p><br><h3>3.Check your work</h3><p>The face does not shift or jump position.</p><br><p>The change from open - half-closed - closed eyes looks gradual.</p><br><p>Trace your sketch to make a neat cleaned-up final drawing.</p><br><h3>Guide Questions:</h3<br><p>1.How did your in-between drawing change how the blink looks, compared to only having the two key drawings?</p><p>2.Why do we need to follow design standards when drawing in-betweens for a human face?</p><br>
+            <table>
+                <tr>
+                    <th>Points</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>The face stays in the same position; the blinking motion is smooth and clear.</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Small shift in the face's position; the in-between drawing is understandable.</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Large shift in the face's position; the drawing is hard to interpret.</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>The activity was not finished.</td>
+                </tr>
+            </table>
+        `,
+
+        about: `
+<h2>About Us</h2>
+<a href="https://www.facebook.com/crhai.layyy"title="Denden">Chiara Daine Cabilan</a><br><a href="https://www.facebook.com/Keirwin"title="Keirwin">Paul Keirwin Mangrobang</a><br><a href="https://www.facebook.com/profile.php?id=61569381133903"title="Ashly">Ashly Managbanag</a><br><a href="https://www.facebook.com/alexanicole.angkiangco"title="Alexa">Alexa Nicole Angkiangco</a><br>
+        `
+    };
+
+    document.getElementById("content").innerHTML = pages[page];
+
+    document.querySelectorAll(".topbar li").forEach(function(item) {
+        item.classList.remove("active");
+    });
+
+    button.parentElement.classList.add("active");
+}
+
+// QUIZ SUBMISSION AND RESULTS
+
+function submitQuiz() {
+
+    const answers = {
+        q1: "B",
+        q2: "B",
+        q3: "B",
+        q4: "B",
+        q5: "C",
+        q6: "B",
+        q7: "B",
+        q8: "A",
+        q9: "B",
+        q10: "C"
+    };
+
+    let score = 0;
+    let total = 10;
+    let resultHTML = "";
+
+    for (let i = 1; i <= total; i++) {
+
+        let question = "q" + i;
+
+        let selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        let correct = answers[question];
+
+        if (selected && selected.value === correct) {
+
+            score++;
+
+            resultHTML += `
+                <div class="result-box">
+                    <p class="result-correct">
+                        Question ${i}: CORRECT
+                    </p>
+                    Your Answer: ${selected.value}<br>
+                    Correct Answer: ${correct}
+                </div>
+            `;
+
+        } else {
+
+            resultHTML += `
+                <div class="result-box">
+                    <p class="result-wrong">
+                        Question ${i}: INCORRECT
+                    </p>
+                    Your Answer: ${selected ? selected.value : "No Answer"}<br>
+                    Correct Answer: ${correct}
+                </div>
+            `;
+        }
+    }
+
+    document.getElementById("scoreResult").innerHTML =
+        "YOUR SCORE: " + score + " / " + total;
+
+    document.getElementById("feedback").innerHTML = `
+        <h3>QUIZ RESULTS</h3>
+        <h3>
+        ${score === 10 ? "Excellent! Perfect Score!" :
+        score >= 7 ? "Good job! Keep it up!" :
+        "Keep practicing! You can do better!"}
+        </h3>
+
+        <hr>
+
+        <h3>CHECK YOUR ANSWERS</h3>
+
+        ${resultHTML}
+    `;
+
+    document.getElementById("feedback").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// SIDEBAR CONTENT
+
+function loadContent(page) {
+
+    var pages = {
+
+        info1: `
+            <h2>Performance Standard</h2>
+            <p>The learners apply the design principles and drawing techniques to draw a human face through simple drawings-based animation.</p>
+        `,
+
+        info2: `
+            <h2>Content Standard</h2>
+            <p>The learners demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings.</p>
+        `,
+
+        info3: `
+            <h2>Learning Competencies</h2><p>The learners produce in-between drawings following the concepts of storyboard, pegging, un-pegging, and design standards, to create smooth animation of a human face.</p><br><h3>Specific Learning Targets:</h3><p>1. I can make a simple storyboard that plans the start and end facial expression of my animation.</p><br><p>2. I can draw intermediate in-between sketches between my two key drawings.</p><br><p>3. I can use pegging to keep my drawings aligned, and remove my sheets safely (un-pegging) after finishing.</p><br><p>4. I can follow design standards so the size, shape, and proportion of the human face stays consistent in every frame.</p><br><p>5. I can create cleaned-up final drawings of my in-between frames.</p><br><h3>Sample Task for the Competency:</h3><p>Draw 2 key drawings (Key 1: face with eyes open; Key 2: face with eyes closed) and 1 in-between drawing (eyes half-closed). <br><br>Make sure the position and proportion of the face do not change, then trace a clean final version of your sketches..</p>
+        `,
+
+        info4: `
+<h2>References</h2>
+<p>Department of Education. (2023). MATATAG K to 10 Curriculum: Edukasyong Pantahanan at Pangkabuhayan / Technology and Livelihood Education (EPP/TLE) Grades 4-10. Manila, Philippines: Department of Education.</p><br><p>Williams, R. (2001). The Animator's Survival Kit: A Manual of Methods, Principles, and Formulas for Classical, Computer, Games, Stop-motion, and Internet Animators. Faber & Faber.</p><br><p>Blair, P. (1994). Cartoon Animation. Walter Foster Publishing.</p><br>
+        `
+    };
+
+    document.getElementById("content").innerHTML = pages[page];
+}
+
+</script>
+
+</body>
+</html>
